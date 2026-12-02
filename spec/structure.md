@@ -65,6 +65,10 @@ being used is doing something the caller did not request.
 A smart tool has to do something genuinely powered by a model. If every path through it is
 deterministic code, it is a tool, and that is fine, but it is not a smart tool.
 
+A model here is anything that learned its behavior instead of having it written out: an
+agent, a language model, a decision model, a hosted smart service, an image or audio model,
+a model that runs locally, or a classifier as small as a logistic regression.
+
 At the same time, the straight code paths run with no model provider configured. A caller
 that only wants the deterministic capabilities never has to supply model credentials, and
 the tool must not refuse to load without them. A tool that demands a provider at load

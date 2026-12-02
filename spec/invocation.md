@@ -14,9 +14,10 @@ mode to enter and no separate binary for the model-backed parts.
 
 The difference that matters to a caller is not how a capability is implemented but what it
 costs and how reliable it is. A deterministic path returns the same answer every time and
-costs nothing beyond compute. A model-backed path may return a different answer on a second
-run and consumes tokens. Callers making budget or retry decisions need to know which they
-are invoking.
+costs nothing beyond compute. A model-backed path can be wrong in ways code is not, may
+return a different answer on a second run, and usually costs more: tokens, a metered
+service, or time. Callers making budget or retry decisions need to know which they are
+invoking.
 
 Callers who never invoke a model-backed path never need model credentials, and the tool
 must not require them in order to load.
@@ -91,16 +92,18 @@ Callers can use this to check against upstream if their tool is up to date.
 
 **The body** is the manifest body under a heading carrying the tool's name. Markdown, no
 frontmatter, no usage line. It says what an agent would otherwise get wrong: when to reach
-for the tool and when not, install and prerequisites, worked invocations, sharp edges, where
-to read more. The Agent Skills ceiling of 500 lines applies. The manifest body is the
+for the tool and when not, the prerequisites and setup a capability needs before it runs,
+worked invocations, sharp edges, where to read more. Whoever reads it already has the tool
+installed, so it need not say how to install the tool itself. The Agent Skills ceiling of
+500 lines applies. The manifest body is the
 baseline; a tool may render more, or differently, when it knows something at runtime the
 file cannot, such as whether a provider is configured.
 
-**Capabilities** is generated from the tool's own surface: one line each, deterministic or
-model-backed, under one line pointing at `<tool> <capability> --help`. That is the capability's skill,
+**Capabilities** is generated from the tool's own surface: one line each, under one line
+pointing at `<tool> <capability> --help`. That is the capability's skill,
 required for every capability: the same shape as the tool's, scoped to one capability, and
-carrying what the tool's skill leaves out: when to use it, whether it is deterministic or
-model-backed, every argument and what it is for, a worked invocation, and the result.
+carrying what the tool's skill leaves out: when to use it, whether it uses AI where that is
+not obvious, every argument and what it is for, a worked invocation, and the result.
 `<tool> <capability> -h` is the terse summary of that one capability. The tool's
 skill says the capability skills exist, so an agent reading it knows to ask for them. The
 tiers follow Agent Skills' progressive disclosure: the manifest description decides whether
@@ -172,6 +175,9 @@ that callers may pipe to another command or save to a file.
 Where a capability writes an artifact, such as a profile, document, or configuration, to a
 file, the result clearly identifies its location.
 
+A result says what the capability did. Where there is a next step, it names it: the command
+that continues the work, or what to check before the result is relied on.
+
 Capabilities, smart or not, and within one tool or across several, compose by writing a
 script against the libraries, where results are typed return values rather than text to
 parse. The help text says so, so a caller chaining capabilities reaches for the library
@@ -180,10 +186,16 @@ instead of piping CLI output.
 ## Where a tool puts its files
 
 State, caches, logs, and temporary files belong outside the tool's own directory. A smart
-tool is installed from a distribution it does not own and is invoked from a working
-directory it did not choose, so neither is a safe place to write. State goes to the
-conventional per-user location for the platform, temporary files to a temporary directory,
-and output artifacts where the caller asked for them.
+tool is installed from a distribution it does not own, so the install tree is never a place
+to write. It is invoked from a working directory it did not choose, so it does not scatter
+files there unasked. State goes to the conventional per-user location for the platform,
+temporary files to a temporary directory, and output artifacts where the caller asked for
+them.
+
+A tool that works on what is in the working directory may keep a workspace there, or in a
+directory the caller names. The workspace is one named directory. The tool's documentation
+and its results say what is written there, and the tool writes nowhere else in the working
+directory unless the caller asked.
 
 A tool that writes beside its own source is relying on having been run from a checkout. It
 scatters files into the tree it was installed from, and those files reach a repository, a
