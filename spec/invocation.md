@@ -101,9 +101,10 @@ file cannot, such as whether a provider is configured.
 
 **Capabilities** is generated from the tool's own surface: one line each, under one line
 pointing at `<tool> <capability> --help`. That is the capability's skill,
-required for every capability: the same shape as the tool's, scoped to one capability, and
-carrying what the tool's skill leaves out: when to use it, whether it uses AI where that is
-not obvious, every argument and what it is for, a worked invocation, and the result.
+required for every capability: the same shape as the tool's, scoped to one capability. It
+carries what the tool's skill leaves out and a caller needs to use the capability without
+guessing or misreading its result, such as when to use it, whether it uses AI where that is
+not obvious, the arguments and what they are for, worked invocations, and the result.
 `<tool> <capability> -h` is the terse summary of that one capability. The tool's
 skill says the capability skills exist, so an agent reading it knows to ask for them. The
 tiers follow Agent Skills' progressive disclosure: the manifest description decides whether
