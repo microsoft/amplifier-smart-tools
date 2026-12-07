@@ -22,22 +22,22 @@
   ],
   "news": [
     {
-      "date": "2026-11-19",
+      "date": "2026-12-07",
       "label": "Release",
-      "title": "Reality Check 0.9.5",
+      "title": "Smart Tool Creator 0.7.0",
+      "tool": "smart-tool-creator"
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Release",
+      "title": "Reality Check 0.11.0",
       "tool": "reality-check"
     },
     {
-      "date": "2026-11-19",
+      "date": "2026-12-03",
       "label": "Release",
-      "title": "Digital Twin Universe 0.6.11",
+      "title": "Digital Twin Universe 0.7.0",
       "tool": "digital-twin-universe"
-    },
-    {
-      "date": "2026-11-19",
-      "label": "Release",
-      "title": "Smart Tool Creator 0.3.5",
-      "tool": "smart-tool-creator"
     }
   ]
 }
